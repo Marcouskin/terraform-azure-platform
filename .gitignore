@@ -1,0 +1,45 @@
+# .gitignore — Artefactos y archivos locales de Terraform que no deben versionarse.
+
+# Directorios de plugins, módulos descargados y caché del proveedor
+**/.terraform/
+
+# Estado local y copias de respaldo
+*.tfstate
+*.tfstate.*
+
+# Salidas de plan guardadas en disco
+*.tfplan
+
+# Registros de fallo del runtime de Terraform
+crash.log
+crash.*.log
+
+# Overrides locales (no sustituir el código versionado)
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Configuración CLI personal (credenciales o rutas locales)
+.terraformrc
+terraform.rc
+
+# Valores automáticos que suelen contener secretos (usar *.example si hace falta versionar)
+*.auto.tfvars
+*.auto.tfvars.json
+
+# Convenciones habituales para secretos locales
+secrets.tfvars
+*.secret.tfvars
+
+# Archivos temporales del editor / sistema
+*~
+*.swp
+*.swo
+.DS_Store
+
+# Claves o certificados sueltos en el árbol del proyecto
+*.pem
+*.key
+
+# NO ignorar: .terraform.lock.hcl (versiones fijadas del proveedor)
