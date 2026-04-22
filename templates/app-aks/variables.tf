@@ -164,12 +164,3 @@ variable "aks_dns_service_ip" {
   }
 }
 
-variable "aks_docker_bridge_cidr" {
-  type    = string
-  default = "172.17.0.1/16"
-
-  validation {
-    condition     = can(cidrhost(var.aks_docker_bridge_cidr, 0))
-    error_message = "aks_docker_bridge_cidr debe ser un CIDR IPv4 válido."
-  }
-}

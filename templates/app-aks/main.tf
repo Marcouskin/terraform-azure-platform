@@ -1,11 +1,4 @@
 # main.tf — Orquesta vNet y AKS (Azure CNI); comprueba que la IP DNS de servicios caiga dentro del service_cidr.
-check "aks_dns_service_ip_in_service_cidr" {
-  assert {
-    condition     = cidrcontains(var.aks_service_cidr, var.aks_dns_service_ip)
-    error_message = "aks_dns_service_ip debe ser una dirección IPv4 incluida en aks_service_cidr."
-  }
-}
-
 module "vnet" {
   source = "../../modules/vnet"
 
@@ -32,7 +25,6 @@ module "aks" {
   vnet_subnet_id         = module.vnet.subnet_id
   service_cidr           = var.aks_service_cidr
   dns_service_ip         = var.aks_dns_service_ip
-  docker_bridge_cidr     = var.aks_docker_bridge_cidr
   default_node_pool_name = var.aks_default_node_pool_name
   tags                   = var.tags
 

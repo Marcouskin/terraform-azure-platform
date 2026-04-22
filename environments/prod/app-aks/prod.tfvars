@@ -26,4 +26,3 @@ aks_vm_size    = "Standard_DS3_v2"
 aks_service_cidr   = "10.40.128.0/20"
 aks_dns_service_ip = "10.40.128.10"
 
-aks_docker_bridge_cidr = "172.17.0.1/16"

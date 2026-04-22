@@ -31,7 +31,6 @@ module "stack" {
   aks_os_disk_size_gb        = var.aks_os_disk_size_gb
   aks_service_cidr           = var.aks_service_cidr
   aks_dns_service_ip         = var.aks_dns_service_ip
-  aks_docker_bridge_cidr     = var.aks_docker_bridge_cidr
 }
 
 output "resource_group_name" {

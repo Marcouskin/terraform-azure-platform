@@ -138,17 +138,6 @@ variable "dns_service_ip" {
   }
 }
 
-variable "docker_bridge_cidr" {
-  description = "CIDR del bridge docker (requerido por el provider en muchos despliegues Azure CNI)."
-  type        = string
-  default     = "172.17.0.1/16"
-
-  validation {
-    condition     = can(cidrhost(var.docker_bridge_cidr, 0))
-    error_message = "docker_bridge_cidr debe ser un CIDR IPv4 válido."
-  }
-}
-
 variable "tags" {
   description = "Etiquetas del clúster."
   type        = map(string)

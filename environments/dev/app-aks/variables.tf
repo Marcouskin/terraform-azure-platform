@@ -91,7 +91,3 @@ variable "aks_dns_service_ip" {
   type        = string
 }
 
-variable "aks_docker_bridge_cidr" {
-  type    = string
-  default = "172.17.0.1/16"
-}
